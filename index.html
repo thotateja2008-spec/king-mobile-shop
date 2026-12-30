@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mobile Shop - king mobile shop</title>
+    <style>
+        /* CSS Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #e9eef3;
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 420px;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 16px 16px 32px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 44px;
+            height: 44px;
+            background: #1b6d85;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            position: relative;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .icon-btn.owner-unlocked {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #d96b38;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Owner Mode Banner */
+        .owner-banner {
+            display: none;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+
+        .owner-banner.show {
+            display: block;
+        }
+
+        .owner-banner-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .owner-banner-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .owner-banner-btn {
+            flex: 1;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 0.15s ease;
+        }
+
+        .owner-banner-btn:hover {
+            opacity: 0.92;
+        }
+
+        .owner-banner-btn.add {
+            background: #1b6d85;
+            color: white;
+        }
+
+        .owner-banner-btn.pin {
+            background: white;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+
+        .owner-banner-btn.lock {
+            background: #92400e;
+            color: white;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b7280' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E") no-repeat 12px center;
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .search-bar:focus {
+            border-color: #1b6d85;
+        }
+
+        /* Category Filter Chips */
+        .chip-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+
+        .chip-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .chip:hover {
+            border-color: #1b6d85;
+            color: #1b6d85;
+        }
+
+        .chip.active {
+            background: #1b6d85;
+            color: white;
+            border-color: #1b6d85;
+        }
+
+        /* Product Cards */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .delete-product-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+        }
+
+        .delete-product-btn:hover {
+            background: #fecaca;
+        }
+
+        .img-slot {
+            width: 96px;
+            height: 96px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            cursor: pointer;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-slot.locked {
+            border: 1px solid #e2e8f0;
+            cursor: default;
+        }
+
+        .img-slot.has-img {
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        .img-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+        }
+
+        .img-slot input[type="file"] {
+            display: none;
+        }
+
+        /* Modal Image Upload Preview */
+        .upload-preview-box {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .upload-preview-box.has-img {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        .upload-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+        }
+
+        .upload-preview-box input[type="file"] {
+            display: none;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+            padding-right: 18px;
+        }
+
+        .product-info h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.25;
+        }
+
+        .category-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            color: #1b6d85;
+            background: #e6f3f7;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-top: 4px;
+        }
+
+        .product-info .spec {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #d96b38;
+            margin: 6px 0 10px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background: #1b6d85;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .action-btn:hover {
+            background: #15566a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            color: #6b7280;
+            font-size: 14px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Overlays / Modals */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.5);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 50;
+            padding: 0;
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        .overlay.center {
+            align-items: center;
+            padding: 16px;
+        }
+
+        .drawer {
+            width: 100%;
+            max-width: 420px;
+            max-height: 88vh;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 18px 16px 22px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+            animation: slideUp 0.22s ease-out;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 380px;
+            background: white;
+            border-radius: 18px;
+            padding: 20px 18px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 14px;
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .close-btn {
+            background: #f3f4f6;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+            max-height: 34vh;
+        }
+
+        .cart-item {
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .cart-item-info p {
+            font-size: 12px;
+            color: #d96b38;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            border: 1px solid #d1d5db;
+            background: white;
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-val {
+            min-width: 18px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .remove-item-btn {
+            background: transparent;
+            border: none;
+            color: #b91c1c;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .cart-summary {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 4px;
+        }
+
+        .summary-row.total {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111827;
+            margin-top: 6px;
+        }
+
+        .summary-row.total span:last-child {
+            color: #d96b38;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: #1b6d85;
+        }
+
+        .form-error {
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-hint {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .cart-btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: #1b6d85;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-primary:hover {
+            background: #15566a;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 100;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="logo-box">🏪</div>
+                <div>
+                    <h1>mobile Shop</h1>
+                    <p>king mobile shop</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="ownerHeaderBtn" onclick="handleOwnerHeaderClick()" aria-label="Owner Mode Lock" title="Owner Mode">
+                    🔒
+                </button>
+                <button class="icon-btn" onclick="openCartDrawer()" aria-label="Open Cart" title="Cart">
+                    🛒
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Prominent Owner Mode Banner (Shown only when unlocked) -->
+        <div class="owner-banner" id="ownerBanner">
+            <div class="owner-banner-title">
+                🔓 Owner Mode Unlocked
+            </div>
+            <div class="owner-banner-actions">
+                <button type="button" class="owner-banner-btn add" onclick="openAddProductModal()">+ Add Item</button>
+                <button type="button" class="owner-banner-btn pin" onclick="openChangePinModal()">Change PIN</button>
+                <button type="button" class="owner-banner-btn lock" onclick="lockOwnerMode()">Lock</button>
+            </div>
+        </div>
+
+        <!-- Search Input -->
+        <input
+            type="text"
+            class="search-bar"
+            id="searchInput"
+            placeholder="Search Power Bank, Battery, Charger..."
+            oninput="renderProducts()"
+        >
+
+        <!-- Category Filter Chips -->
+        <div class="chip-row" id="categoryChips">
+            <button class="chip active" onclick="setCategory('All', this)">All</button>
+            <button class="chip" onclick="setCategory('Power Bank', this)">Power Bank</button>
+            <button class="chip" onclick="setCategory('Battery', this)">Battery</button>
+            <button class="chip" onclick="setCategory('Charger', this)">Charger</button>
+            <button class="chip" onclick="setCategory('Earphones', this)">Earphones</button>
+            <button class="chip" onclick="setCategory('Cover & Glass', this)">Cover &amp; Glass</button>
+            <button class="chip" onclick="setCategory('Other', this)">Other</button>
+        </div>
+
+        <!-- Product List (Rendered by JS) -->
+        <div class="product-list" id="productList"></div>
+    </div>
+
+    <!-- Slide-up Cart Drawer -->
+    <div class="overlay" id="cartOverlay" onclick="closeOnBackdrop(event, 'cartOverlay')">
+        <div class="drawer">
+            <div class="modal-header">
+                <h2>🛒 Your Cart</h2>
+                <button class="close-btn" onclick="closeCartDrawer()" aria-label="Close Cart">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItems"></div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span id="cartTotalItems">0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span id="cartGrandTotal">₹0</span>
+                </div>
+            </div>
+
+            <!-- Shop WhatsApp Number (Read-only when locked, editable in Owner Mode) -->
+            <div class="form-group" id="shopWhatsAppGroup">
+                <label for="shopWhatsApp">Shop WhatsApp Number</label>
+                <div id="shopWhatsAppReadonly" style="padding: 10px 12px; border-radius: 10px; background: #f3f4f6; border: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #374151;">
+                    +91 9502484519
+                </div>
+                <input type="tel" id="shopWhatsApp" class="form-control" placeholder="e.g. 9502484519 or 919502484519" oninput="saveShopWhatsApp()" style="display: none;">
+            </div>
+
+            <div class="form-group">
+                <label for="customerName">Customer Name (Optional)</label>
+                <input type="text" id="customerName" class="form-control" placeholder="e.g. Ravi Kumar">
+            </div>
+
+            <div class="cart-btn-row">
+                <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                <button class="btn-whatsapp" onclick="orderOnWhatsApp()">💬 Send Order on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unlock Owner Mode Modal -->
+    <div class="overlay center" id="unlockOverlay" onclick="closeOnBackdrop(event, 'unlockOverlay')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>🔒 Unlock Owner Mode</h2>
+                <button class="close-btn" onclick="closeUnlockModal()" aria-label="Close Unlock Modal">✕</button>
+            </div>
+            <form id="unlockForm" onsubmit="handleUnlockOwner(event)">
+                <div class="form-group">
+                    <label for="unlockPinInput">Enter Owner PIN</label>
+                    <input
+                        type="password"
+                        inputmode="numeric"
+                        id="unlockPinInput"
+                        class="form-control"
+                        placeholder="Enter PIN"
+                        autocomplete="off"
+                        required
+                    >
+                    <div class="form-error" id="unlockPinError">Incorrect PIN. Please try again.</div>
+                    <div class="form-hint" id="defaultPinHint" style="display: none;">
+                        Default PIN is <strong>1234</strong>. You can change it after unlocking.
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Unlock</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change PIN Modal -->
+    <div class="overlay center" id="changePinOverlay" onclick="closeOnBackdrop(event, 'changePinOverlay')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>🔑 Change Owner PIN</h2>
+                <button class="close-btn" onclick="closeChangePinModal()" aria-label="Close Change PIN Modal">✕</button>
+            </div>
+            <form id="changePinForm" onsubmit="handleChangePin(event)">
+                <div class="form-group">
+                    <label for="currentPinInput">Current PIN</label>
+                    <input type="password" id="currentPinInput" class="form-control" placeholder="Enter current PIN" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPinInput">New PIN (4–8 digits or characters)</label>
+                    <input type="password" id="newPinInput" class="form-control" placeholder="Enter new PIN" minlength="4" maxlength="8" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPinInput">Confirm New PIN</label>
+                    <input type="password" id="confirmPinInput" class="form-control" placeholder="Re-enter new PIN" minlength="4" maxlength="8" autocomplete="off" required>
+                </div>
+                <div class="form-error" id="changePinError"></div>
+                <button type="submit" class="btn-primary">Save New PIN</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add New Item Modal -->
+    <div class="overlay center" id="addProductOverlay" onclick="closeOnBackdrop(event, 'addProductOverlay')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>+ Add New Item</h2>
+                <button class="close-btn" onclick="closeAddProductModal()" aria-label="Close Modal">✕</button>
+            </div>
+            <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                <div class="form-group">
+                    <label>Item Picture (Optional)</label>
+                    <label class="upload-preview-box" id="newProdPreviewBox" title="Click to upload item picture">
+                        <span id="newProdPreviewText">📷<br>Click to upload photo<br><small>(Auto-compressed to save)</small></span>
+                        <img id="newProdPreviewImg" alt="Preview" style="display: none;">
+                        <input type="file" id="newProdImageInput" accept="image/*" onchange="handleNewProductImage(event)">
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="newProdName">Item Name *</label>
+                    <input type="text" id="newProdName" class="form-control" placeholder="e.g. Boat USB Cable" required>
+                </div>
+                <div class="form-group">
+                    <label for="newProdSpec">Short Spec / Description (Optional)</label>
+                    <input type="text" id="newProdSpec" class="form-control" placeholder="e.g. Braided Fast Charging Cable">
+                </div>
+                <div class="form-group">
+                    <label for="newProdPrice">Price (₹) *</label>
+                    <input type="number" id="newProdPrice" class="form-control" placeholder="e.g. 350" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="newProdCategory">Category *</label>
+                    <select id="newProdCategory" class="form-control" required>
+                        <option value="Power Bank">Power Bank</option>
+                        <option value="Battery">Battery</option>
+                        <option value="Charger">Charger</option>
+                        <option value="Earphones">Earphones</option>
+                        <option value="Cover & Glass">Cover &amp; Glass</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase SDKs (for Live Cloud Server Sync) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================
+        // STEP 1: Paste your Firebase Config here to go LIVE online!
+        // Leave apiKey empty ("") to keep using localStorage mode.
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+
+        window.cloudDB = null;
+        window.cloudHelpers = null;
+
+        if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                window.cloudDB = db;
+                window.cloudHelpers = { doc, setDoc, deleteDoc, collection };
+
+                // Listen for real-time product updates from server
+                onSnapshot(collection(db, "products"), (snapshot) => {
+                    const serverProducts = [];
+                    snapshot.forEach((docSnap) => {
+                        serverProducts.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    if (window.onCloudProductsUpdate) {
+                        window.onCloudProductsUpdate(serverProducts);
+                    }
+                }, (err) => console.error("Cloud products sync error:", err));
+
+                // Listen for real-time shop settings (WhatsApp number & Owner PIN)
+                onSnapshot(doc(db, "settings", "shop"), (docSnap) => {
+                    if (docSnap.exists() && window.onCloudSettingsUpdate) {
+                        window.onCloudSettingsUpdate(docSnap.data());
+                    }
+                }, (err) => console.error("Cloud settings sync error:", err));
+            } catch (e) {
+                console.error("Firebase init failed:", e);
+            }
+        }
+    </script>
+
+    <script>
+        // Storage Keys
+        const STORAGE_OWNER_PIN_KEY = 'king_mobile_owner_pin';
+        const STORAGE_PIN_CHANGED_KEY = 'king_mobile_owner_pin_changed';
+        const STORAGE_PRODUCTS_KEY = 'king_mobile_custom_products';
+        const STORAGE_WHATSAPP_KEY = 'king_mobile_whatsapp';
+        const DEFAULT_WHATSAPP_NUMBER = '919502484519';
+
+        // Default 3 products
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'powerbank',
+                name: 'Intex Power Bank',
+                spec: '(Portable Black Power Bank)',
+                price: 800,
+                category: 'Power Bank',
+                isCustom: false
+            },
+            {
+                id: 'battery',
+                name: 'Nokia BL-5C Battery',
+                spec: '(Rechargeable Mobile Battery)',
+                price: 250,
+                category: 'Battery',
+                isCustom: false
+            },
+            {
+                id: 'charger',
+                name: 'Fast Charger & Cable',
+                spec: '(Adapter with Red Type-C Cable)',
+                price: 500,
+                category: 'Charger',
+                isCustom: false
+            }
+        ];
+
+        // State
+        let customProducts = loadCustomProducts();
+        let activeCategory = 'All';
+        let ownerMode = false;
+        let newProductImageData = null;
+        let cart = []; // [{ id, name, price, qty }]
+
+        // Cloud Sync Callbacks (called automatically by Firebase module above)
+        window.onCloudProductsUpdate = function(serverProducts) {
+            customProducts = serverProducts;
+            serverProducts.forEach(p => {
+                if (p.imageData) {
+                    try { localStorage.setItem('img_' + p.id, p.imageData); } catch (e) {}
+                }
+            });
+            renderProducts();
+        };
+
+        window.onCloudSettingsUpdate = function(settings) {
+            if (settings.whatsapp) {
+                localStorage.setItem(STORAGE_WHATSAPP_KEY, settings.whatsapp);
+                loadShopWhatsApp();
+            }
+            if (settings.ownerPin) {
+                localStorage.setItem(STORAGE_OWNER_PIN_KEY, settings.ownerPin);
+                localStorage.setItem(STORAGE_PIN_CHANGED_KEY, 'true');
+            }
+        };
+
+        // Owner PIN Helpers
+        function getOwnerPin() {
+            return localStorage.getItem(STORAGE_OWNER_PIN_KEY) || '1234';
+        }
+
+        function isDefaultPinUnchanged() {
+            return localStorage.getItem(STORAGE_PIN_CHANGED_KEY) !== 'true';
+        }
+
+        function handleOwnerHeaderClick() {
+            if (ownerMode) {
+                lockOwnerMode();
+            } else {
+                openUnlockModal();
+            }
+        }
+
+        function openUnlockModal() {
+            document.getElementById('unlockPinInput').value = '';
+            document.getElementById('unlockPinError').style.display = 'none';
+            document.getElementById('defaultPinHint').style.display = isDefaultPinUnchanged() ? 'block' : 'none';
+            document.getElementById('unlockOverlay').classList.add('open');
+            setTimeout(() => document.getElementById('unlockPinInput').focus(), 50);
+        }
+
+        function closeUnlockModal() {
+            document.getElementById('unlockOverlay').classList.remove('open');
+        }
+
+        function handleUnlockOwner(event) {
+            event.preventDefault();
+            const entered = document.getElementById('unlockPinInput').value.trim();
+            const errorEl = document.getElementById('unlockPinError');
+
+            if (entered === getOwnerPin()) {
+                ownerMode = true;
+                errorEl.style.display = 'none';
+                closeUnlockModal();
+                updateOwnerUI();
+                renderProducts();
+                showToast('Owner Mode Unlocked');
+            } else {
+                errorEl.style.display = 'block';
+                document.getElementById('unlockPinInput').value = '';
+                document.getElementById('unlockPinInput').focus();
+            }
+        }
+
+        function lockOwnerMode() {
+            ownerMode = false;
+            updateOwnerUI();
+            renderProducts();
+            showToast('Owner Mode Locked');
+        }
+
+        function updateOwnerUI() {
+            const headerBtn = document.getElementById('ownerHeaderBtn');
+            const banner = document.getElementById('ownerBanner');
+            const waInput = document.getElementById('shopWhatsApp');
+            const waReadonly = document.getElementById('shopWhatsAppReadonly');
+
+            headerBtn.textContent = ownerMode ? '🔓' : '🔒';
+            headerBtn.classList.toggle('owner-unlocked', ownerMode);
+            headerBtn.title = ownerMode ? 'Lock Owner Mode' : 'Unlock Owner Mode';
+
+            banner.classList.toggle('show', ownerMode);
+            waInput.style.display = ownerMode ? 'block' : 'none';
+            waReadonly.style.display = ownerMode ? 'none' : 'block';
+        }
+
+        // Change PIN Modal
+        function openChangePinModal() {
+            if (!ownerMode) {
+                openUnlockModal();
+                return;
+            }
+            document.getElementById('changePinForm').reset();
+            const errorEl = document.getElementById('changePinError');
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+            document.getElementById('changePinOverlay').classList.add('open');
+            setTimeout(() => document.getElementById('currentPinInput').focus(), 50);
+        }
+
+        function closeChangePinModal() {
+            document.getElementById('changePinOverlay').classList.remove('open');
+        }
+
+        function handleChangePin(event) {
+            event.preventDefault();
+            const currentVal = document.getElementById('currentPinInput').value.trim();
+            const newVal = document.getElementById('newPinInput').value.trim();
+            const confirmVal = document.getElementById('confirmPinInput').value.trim();
+            const errorEl = document.getElementById('changePinError');
+
+            if (currentVal !== getOwnerPin()) {
+                errorEl.textContent = 'Current PIN is incorrect.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (newVal.length < 4 || newVal.length > 8) {
+                errorEl.textContent = 'New PIN must be 4–8 digits or characters.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (newVal !== confirmVal) {
+                errorEl.textContent = 'New PIN and confirmation do not match.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            localStorage.setItem(STORAGE_OWNER_PIN_KEY, newVal);
+            localStorage.setItem(STORAGE_PIN_CHANGED_KEY, 'true');
+            if (window.cloudDB && window.cloudHelpers) {
+                const { doc, setDoc } = window.cloudHelpers;
+                setDoc(doc(window.cloudDB, "settings", "shop"), { ownerPin: newVal }, { merge: true }).catch(() => {});
+            }
+            errorEl.style.display = 'none';
+            closeChangePinModal();
+            showToast('Owner PIN updated successfully!');
+        }
+
+        // Normalize phone number: prefix 10-digit Indian numbers with 91
+        function normalizeWhatsAppNumber(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return DEFAULT_WHATSAPP_NUMBER;
+            if (digits.length === 10) return '91' + digits;
+            return digits;
+        }
+
+        function formatDisplayWhatsApp(normalized) {
+            const digits = String(normalized || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
+            if (digits.length === 12 && digits.startsWith('91')) {
+                return '+91 ' + digits.slice(2);
+            }
+            return '+' + digits;
+        }
+
+        // Load saved shop WhatsApp number (defaults to 919502484519)
+        function loadShopWhatsApp() {
+            const saved = localStorage.getItem(STORAGE_WHATSAPP_KEY);
+            const normalized = normalizeWhatsAppNumber(saved || DEFAULT_WHATSAPP_NUMBER);
+            const input = document.getElementById('shopWhatsApp');
+            const readonlyEl = document.getElementById('shopWhatsAppReadonly');
+            if (input) input.value = normalized;
+            if (readonlyEl) readonlyEl.textContent = formatDisplayWhatsApp(normalized);
+        }
+
+        function saveShopWhatsApp() {
+            if (!ownerMode) return;
+            const raw = document.getElementById('shopWhatsApp').value;
+            const normalized = normalizeWhatsAppNumber(raw);
+            try {
+                localStorage.setItem(STORAGE_WHATSAPP_KEY, normalized);
+            } catch (e) {}
+            if (window.cloudDB && window.cloudHelpers) {
+                const { doc, setDoc } = window.cloudHelpers;
+                setDoc(doc(window.cloudDB, "settings", "shop"), { whatsapp: normalized }, { merge: true }).catch(() => {});
+            }
+            const readonlyEl = document.getElementById('shopWhatsAppReadonly');
+            if (readonlyEl) readonlyEl.textContent = formatDisplayWhatsApp(normalized);
+        }
+
+        // Compress uploaded image using canvas so it fits comfortably in localStorage
+        function compressImage(file, maxSize, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxSize || h > maxSize) {
+                        if (w > h) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', quality);
+                    callback(compressed);
+                };
+                img.onerror = function() {
+                    callback(e.target.result);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Load custom products from localStorage
+        function loadCustomProducts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_PRODUCTS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomProducts() {
+            try {
+                localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(customProducts));
+            } catch (e) {
+                showToast('Could not save product to storage');
+            }
+        }
+
+        function getAllProducts() {
+            return [...DEFAULT_PRODUCTS, ...customProducts];
+        }
+
+        // Category Filter
+        function setCategory(category, btnEl) {
+            activeCategory = category;
+            document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const listEl = document.getElementById('productList');
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            const filtered = getAllProducts().filter(prod => {
+                const matchesCat = activeCategory === 'All' || prod.category === activeCategory;
+                const haystack = `${prod.name} ${prod.spec} ${prod.category}`.toLowerCase();
+                const matchesSearch = !query || haystack.includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="empty-state">No products found matching your search.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(prod => {
+                const savedImg = localStorage.getItem('img_' + prod.id);
+                const slotClasses = `img-slot ${savedImg ? 'has-img' : ''} ${ownerMode ? '' : 'locked'}`;
+                const placeholderText = ownerMode
+                    ? `📷<br>Click to add<br>photo`
+                    : `📷<br>No photo`;
+
+                return `
+                    <div class="card">
+                        ${ownerMode ? `<button class="delete-product-btn" title="Delete Item" onclick="deleteProduct('${prod.id}')">×</button>` : ''}
+                        <label class="${slotClasses}" id="slot-${prod.id}" title="${ownerMode ? 'Click to add or change photo' : 'Unlock Owner Mode to edit photo'}">
+                            ${savedImg
+                                ? `<img src="${savedImg}" alt="${escapeHtml(prod.name)}">`
+                                : `<span class="placeholder">${placeholderText}</span>`
+                            }
+                            ${ownerMode ? `<input type="file" accept="image/*" onchange="loadImage(event, '${prod.id}')">` : ''}
+                        </label>
+                        <div class="product-info">
+                            <h2>${escapeHtml(prod.name)}</h2>
+                            <span class="category-tag">${escapeHtml(prod.category)}</span>
+                            ${prod.spec ? `<div class="spec">${escapeHtml(prod.spec)}</div>` : ''}
+                            <div class="price">₹${prod.price}</div>
+                            <button class="action-btn" onclick="addToCart('${prod.id}')">
+                                Add to Cart / Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Image Upload & localStorage Persistence for existing cards (Owner only)
+        function loadImage(event, id) {
+            if (!ownerMode) {
+                showToast('Unlock Owner Mode to change photos');
+                return;
+            }
+            const file = event.target.files[0];
+            if (!file) return;
+
+            compressImage(file, 400, 0.78, function(dataUrl) {
+                setSlotImage(id, dataUrl);
+                try {
+                    localStorage.setItem('img_' + id, dataUrl);
+                } catch (err) {
+                    showToast('Photo shown (storage full, could not persist)');
+                }
+                if (window.cloudDB && window.cloudHelpers) {
+                    const { doc, setDoc } = window.cloudHelpers;
+                    const existingProd = getAllProducts().find(p => p.id === id);
+                    if (existingProd) {
+                        setDoc(doc(window.cloudDB, "products", id), { ...existingProd, imageData: dataUrl }, { merge: true }).catch(() => {});
+                    }
+                }
+                showToast('Photo saved!');
+            });
+        }
+
+        // Instant preview for Add New Item modal
+        function handleNewProductImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            compressImage(file, 400, 0.78, function(dataUrl) {
+                newProductImageData = dataUrl;
+                const box = document.getElementById('newProdPreviewBox');
+                const img = document.getElementById('newProdPreviewImg');
+                const text = document.getElementById('newProdPreviewText');
+                box.classList.add('has-img');
+                img.src = dataUrl;
+                img.style.display = 'block';
+                text.style.display = 'none';
+            });
+        }
+
+        function resetNewProductPreview() {
+            newProductImageData = null;
+            const box = document.getElementById('newProdPreviewBox');
+            const img = document.getElementById('newProdPreviewImg');
+            const text = document.getElementById('newProdPreviewText');
+            box.classList.remove('has-img');
+            img.src = '';
+            img.style.display = 'none';
+            text.style.display = 'block';
+        }
+
+        function setSlotImage(id, src) {
+            const slot = document.getElementById('slot-' + id);
+            if (!slot) return;
+            slot.classList.add('has-img');
+            let img = slot.querySelector('img');
+            const placeholder = slot.querySelector('.placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+            if (!img) {
+                img = document.createElement('img');
+                const fileInput = slot.querySelector('input');
+                if (fileInput) {
+                    slot.insertBefore(img, fileInput);
+                } else {
+                    slot.appendChild(img);
+                }
+            }
+            img.src = src;
+        }
+
+        // Add / Delete Products (Owner only)
+        function openAddProductModal() {
+            if (!ownerMode) {
+                openUnlockModal();
+                return;
+            }
+            resetNewProductPreview();
+            document.getElementById('addProductOverlay').classList.add('open');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductOverlay').classList.remove('open');
+            document.getElementById('addProductForm').reset();
+            resetNewProductPreview();
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+            if (!ownerMode) {
+                showToast('Unlock Owner Mode to add items');
+                return;
+            }
+            const name = document.getElementById('newProdName').value.trim();
+            const specRaw = document.getElementById('newProdSpec').value.trim();
+            const price = parseInt(document.getElementById('newProdPrice').value, 10);
+            const category = document.getElementById('newProdCategory').value;
+
+            if (!name || isNaN(price) || price <= 0) {
+                showToast('Please enter a valid item name and price');
+                return;
+            }
+
+            const newId = 'custom_' + Date.now();
+            const newProduct = {
+                id: newId,
+                name,
+                spec: specRaw ? (specRaw.startsWith('(') ? specRaw : `(${specRaw})`) : '',
+                price,
+                category,
+                isCustom: true,
+                imageData: newProductImageData || ''
+            };
+
+            if (newProductImageData) {
+                try {
+                    localStorage.setItem('img_' + newId, newProductImageData);
+                } catch (err) {
+                    showToast('Item added, but photo was too large for storage');
+                }
+            }
+
+            customProducts.push(newProduct);
+            saveCustomProducts();
+
+            if (window.cloudDB && window.cloudHelpers) {
+                const { doc, setDoc } = window.cloudHelpers;
+                setDoc(doc(window.cloudDB, "products", newId), newProduct).catch(() => {});
+            }
+
+            closeAddProductModal();
+            renderProducts();
+            showToast(name + ' added to shop!');
+        }
+
+        function deleteProduct(id) {
+            if (!ownerMode) {
+                showToast('Unlock Owner Mode to delete items');
+                return;
+            }
+            const isDefault = DEFAULT_PRODUCTS.some(p => p.id === id);
+            if (isDefault) {
+                showToast('Default items cannot be removed in this demo');
+                return;
+            }
+            customProducts = customProducts.filter(p => p.id !== id);
+            saveCustomProducts();
+            localStorage.removeItem('img_' + id);
+            if (window.cloudDB && window.cloudHelpers) {
+                const { doc, deleteDoc } = window.cloudHelpers;
+                deleteDoc(doc(window.cloudDB, "products", id)).catch(() => {});
+            }
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+            renderProducts();
+            showToast('Item deleted');
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = getAllProducts().find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (₹${product.price}) added to cart`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                showToast('Cart is already empty');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            showToast('Cart cleared');
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const grandTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cartCount').textContent = totalItems;
+            document.getElementById('cartTotalItems').textContent = totalItems;
+            document.getElementById('cartGrandTotal').textContent = '₹' + grandTotal;
+
+            const cartItemsEl = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `<div class="empty-state" style="padding:20px;">Your cart is empty. Add items to order!</div>`;
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h3>${escapeHtml(item.name)}</h3>
+                        <p>₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+                        <span class="qty-val">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+                        <button class="remove-item-btn" onclick="removeFromCart('${item.id}')" title="Remove item">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCartDrawer() {
+            updateCartUI();
+            document.getElementById('cartOverlay').classList.add('open');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartOverlay').classList.remove('open');
+        }
+
+        function closeOnBackdrop(event, overlayId) {
+            if (event.target.id === overlayId) {
+                document.getElementById(overlayId).classList.remove('open');
+            }
+        }
+
+        // WhatsApp Order Summary
+        function orderOnWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Add at least one item to order!');
+                return;
+            }
+
+            const shopPhone = normalizeWhatsAppNumber(localStorage.getItem(STORAGE_WHATSAPP_KEY) || DEFAULT_WHATSAPP_NUMBER);
+            const name = document.getElementById('customerName').value.trim();
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const grandTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            let lines = [
+                '🛍️ *New Order - king mobile shop*',
+                '------------------------'
+            ];
+
+            cart.forEach((item, index) => {
+                lines.push(`${index + 1}. ${item.name}`);
+                lines.push(`   Qty: ${item.qty} × ₹${item.price} = ₹${item.price * item.qty}`);
+            });
+
+            lines.push('------------------------');
+            lines.push(`*Total Items:* ${totalItems}`);
+            lines.push(`*Grand Total:* ₹${grandTotal}`);
+
+            if (name) {
+                lines.push('');
+                lines.push(`*Customer:* ${name}`);
+            }
+
+            const url = `https://wa.me/${shopPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank');
+        }
+
+        // Helpers
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // Initial Render
+        loadShopWhatsApp();
+        updateOwnerUI();
+        renderProducts();
+        updateCartUI();
+    </script>
+
+</body>
+</html>
