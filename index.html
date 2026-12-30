@@ -721,7 +721,7 @@
             <div class="brand">
                 <div class="logo-box">🏪</div>
                 <div>
-                    <h1>King mobile Shop</h1>
+                    <h1>King mobiles Avanigadda</h1>
                     <p>mobile shop</p>
                 </div>
             </div>
@@ -920,7 +920,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         // Your Firebase Configuration (Live Sync Enabled)
         const firebaseConfig = {
             apiKey: "AIzaSyCxlbEd02b8wKoamPZ1pLfsMDwhmRulQjk",
@@ -939,6 +939,8 @@
             try {
                 const app = initializeApp(firebaseConfig);
                 const db = getFirestore(app);
+                const auth = getAuth(app);
+                window.cloudAuth = { auth, signInWithEmailAndPassword, signOut };
                 window.cloudDB = db;
                 window.cloudHelpers = { doc, setDoc, deleteDoc, collection };
 
@@ -1047,13 +1049,22 @@
             }
         }
 
-        function openUnlockModal() {
-            document.getElementById('unlockPinInput').value = '';
-            document.getElementById('unlockPinError').style.display = 'none';
-            document.getElementById('defaultPinHint').style.display = isDefaultPinUnchanged() ? 'block' : 'none';
-            document.getElementById('unlockOverlay').classList.add('open');
-            setTimeout(() => document.getElementById('unlockPinInput').focus(), 50);
-        }
+       async function openUnlockModal() {
+    const email = prompt("Enter Owner Email:", "mobilesking13@gmail.com");
+    if (!email) return;
+    const password = prompt("Enter Owner Password:");
+    if (!password) return;
+
+    try {
+        await window.cloudAuth.signInWithEmailAndPassword(window.cloudAuth.auth, email.trim(), password);
+        ownerMode = true;
+        updateOwnerUI();
+        renderProducts();
+        showToast('Owner Mode Unlocked');
+    } catch (err) {
+        alert("Login failed: " + err.message);
+    }
+}
 
         function closeUnlockModal() {
             document.getElementById('unlockOverlay').classList.remove('open');
@@ -1078,12 +1089,15 @@
             }
         }
 
-        function lockOwnerMode() {
-            ownerMode = false;
-            updateOwnerUI();
-            renderProducts();
-            showToast('Owner Mode Locked');
-        }
+     function lockOwnerMode() {
+    if (window.cloudAuth) {
+        window.cloudAuth.signOut(window.cloudAuth.auth);
+    }
+    ownerMode = false;
+    updateOwnerUI();
+    renderProducts();
+    showToast('Owner Mode Locked');
+}
 
         function updateOwnerUI() {
             const headerBtn = document.getElementById('ownerHeaderBtn');
