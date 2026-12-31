@@ -736,7 +736,11 @@
                     <span class="cart-badge" id="cartCount">0</span>
                 </button>
             </div>
+            
         </header>
+        <button id="installBtn" style="display:none; width:100%; background:#000000; color:#ffd700; border:none; padding:12px; border-radius:10px; font-size:15px; font-weight:bold; margin:10px 0; cursor:pointer;">
+  📲 Install King Mobiles App
+</button>
 
         <!-- Prominent Owner Mode Banner (Shown only when unlocked) -->
         <div class="owner-banner" id="ownerBanner">
@@ -1641,6 +1645,26 @@
       navigator.serviceWorker.register('sw.js');
     });
   }
+</script>
+    <script>
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installBtn.style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
 </script>
 </body>
 </html>
