@@ -712,6 +712,8 @@
             opacity: 1;
         }
     </style>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 </head>
 <body>
 
@@ -1633,6 +1635,12 @@
         renderProducts();
         updateCartUI();
     </script>
-
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
+</script>
 </body>
 </html>
